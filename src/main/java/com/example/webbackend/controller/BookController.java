@@ -51,6 +51,7 @@ public class BookController {
     // create a new book
     @PostMapping("/books")
     public List<Book> createBook(@RequestBody Book book) {
+        book.setId(nextId++);
         books.add(book);
         return books;
     }
